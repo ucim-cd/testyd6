@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test: Starověké a moderní Řecko</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: #e3f2fd; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 10px solid #005bae; }
+        h1 { color: #005bae; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+        .intro { text-align: center; font-style: italic; margin-bottom: 30px; color: #555; }
+        .question { margin-bottom: 25px; padding: 15px; border-bottom: 1px solid #eee; }
+        .question p { font-weight: bold; font-size: 1.1em; color: #2c3e50; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin-bottom: 10px; }
+        label { cursor: pointer; display: block; padding: 10px; border-radius: 6px; border: 1px solid #ddd; transition: 0.3s; }
+        label:hover { background-color: #f1f8ff; border-color: #005bae; }
+        input[type="radio"] { margin-right: 10px; }
+        button { display: block; width: 100%; padding: 15px; background-color: #005bae; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #003f77; }
+        #result { margin-top: 25px; padding: 20px; text-align: center; font-size: 22px; display: none; border-radius: 8px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .fail { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kvíz: Poznejte Řecko</h1>
+    <p class="intro">Prověřte své znalosti o kolébce evropské civilizace na základě prohlédnuté prezentace.</p>
+    
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Jak se jmenuje nejvyšší pohoří (a hora) Řecka, které bylo dle mýtů sídlem bohů?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q1" value="0"> Parnas</label></li>
+                <li><label><input type="radio" name="q1" value="1"> Olymp</label></li>
+                <li><label><input type="radio" name="q1" value="0"> Taygetos</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>2. Který z uvedených poloostrovů tvoří jižní část řecké pevniny?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q2" value="1"> Peloponés</label></li>
+                <li><label><input type="radio" name="q2" value="0"> Chalkidiki</label></li>
+                <li><label><input type="radio" name="q2" value="0"> Attika</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>3. Jak se nazývá chrám v Athénách zasvěcený bohyni Athéně, který dominuje Akropoli?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q3" value="0"> Erechtheion</label></li>
+                <li><label><input type="radio" name="q3" value="1"> Parthenón</label></li>
+                <li><label><input type="radio" name="q3" value="0"> Hephaisteion</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>4. Který ostrov je největším ostrovem Řecka?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q4" value="0"> Rhodos</label></li>
+                <li><label><input type="radio" name="q4" value="1"> Kréta</label></li>
+                <li><label><input type="radio" name="q4" value="0"> Korfu</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>5. Jak se jmenuje slavná věštírna, kde kněžka Pýthia předpovídala budoucnost?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q5" value="1"> Delfy</label></li>
+                <li><label><input type="radio" name="q5" value="0"> Mykény</label></li>
+                <li><label><input type="radio" name="q5" value="0"> Olympie</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>6. Co tvoří typickou barevnou kombinaci řecké vlajky?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q6" value="0"> Červená a bílá</label></li>
+                <li><label><input type="radio" name="q6" value="1"> Modrá a bílá</label></li>
+                <li><label><input type="radio" name="q6" value="0"> Zelená a žlutá</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>7. Které moře omývá východní pobřeží Řecka (mezi Řeckem a Tureckem)?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q7" value="1"> Egejské moře</label></li>
+                <li><label><input type="radio" name="q7" value="0"> Jónské moře</label></li>
+                <li><label><input type="radio" name="q7" value="0"> Jaderské moře</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>8. Která civilizace (známá svými "Lvími branami") vládla v Řecku v pozdní době bronzové?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q8" value="0"> Mínojská</label></li>
+                <li><label><input type="radio" name="q8" value="1"> Mykénská</label></li>
+                <li><label><input type="radio" name="q8" value="0"> Byzantská</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>9. Jak se nazývají kláštery "vznášející se v oblacích" postavené na vrcholcích skal?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q9" value="1"> Meteora</label></li>
+                <li><label><input type="radio" name="q9" value="0"> Athos</label></li>
+                <li><label><input type="radio" name="q9" value="0"> Mystras</label></li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>10. Které město je hlavním a zároveň největším městem Řecka?</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q10" value="0"> Soluň (Thessaloniki)</label></li>
+                <li><label><input type="radio" name="q10" value="0"> Patras</label></li>
+                <li><label><input type="radio" name="q10" value="1"> Athény</label></li>
+            </ul>
+        </div>
+
+        <button type="button" onclick="evaluateQuiz()">Vyhodnotit výsledky</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function evaluateQuiz() {
+        const form = document.getElementById('quizForm');
+        let points = 0;
+        const totalQuestions = 10;
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const answer = form.querySelector(`input[name="q${i}"]:checked`);
+            if (answer) {
+                points += parseInt(answer.value);
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        
+        if (points >= 8) {
+            resultDiv.className = 'success';
+            resultDiv.innerHTML = `Skvělý výsledek! Získali jste ${points} z ${totalQuestions} bodů. Řecko máte v malíčku!`;
+        } else if (points >= 5) {
+            resultDiv.className = 'success';
+            resultDiv.innerHTML = `Dobrý výsledek. Získali jste ${points} z ${totalQuestions} bodů.`;
+        } else {
+            resultDiv.className = 'fail';
+            resultDiv.innerHTML = `Získali jste pouze ${points} z ${totalQuestions} bodů. Zkuste si prezentaci projít znovu.`;
+        }
+        
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>
+
